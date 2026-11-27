@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation Lockdown | Cybersecurity Challenge</title>
+
+<style>
+:root {
+  --navy: #142f4a;
+  --cyan: #007e96;
+  --light: #f3f7fa;
+  --border: #dce5eb;
+  --text: #243746;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0;
+  color: #c8e5ec;
+}
+
+main {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px #142f4a0b;
+}
+
+.card h2 {
+  color: var(--navy);
+  margin-top: 0;
+}
+
+.station-number {
+  display: inline-block;
+  background: #e1f3f6;
+  color: var(--cyan);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 6px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bdcbd5;
+  border-radius: 7px;
+  font: inherit;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid #80cbd7;
+  border-color: var(--cyan);
+}
+
+.digit-input {
+  max-width: 100px;
+  font-size: 1.5rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.code-panel {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.code-display {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+
+.code-digit {
+  width: 48px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #6a879d;
+  border-radius: 8px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  background: #203e58;
+}
+
+.code-digit.filled {
+  background: var(--cyan);
+  border-color: #75d1df;
+}
+
+button {
+  background: var(--cyan);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #006579; }
+button:disabled { opacity: .6; cursor: wait; }
+
+.submit-area {
+  text-align: center;
+}
+
+#status {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.success { color: #147a43; }
+.error { color: #b42318; }
+
+.small-note {
+  color: #657987;
+  font-size: .9rem;
+}
+
+@media (max-width: 550px) {
+  .code-display { gap: 6px; }
+  .code-digit { width: 42px; height: 52px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>OPERATION LOCKDOWN</h1>
+  <p>Cybersecurity Investigation Challenge</p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Welcome, Investigator</h2>
+    <p>
+      Westbrook Academy has detected suspicious activity on its network.
+      Investigate the five evidence stations, uncover the clues, and recover
+      the five-digit access code.
+    </p>
+    <p class="small-note">
+      Remember: use the supplied fictional evidence only. Do not open links
+      found in the phishing email or interact with real systems.
+    </p>
+
+    <label for="studentName">Your name</label>
+    <input id="studentName" type="text" maxlength="100"
+           placeholder="Enter your first and last name" required>
+  </section>
+
+  <section class="card">
+    <div class="station-number">STATION 1</div>
+    <h2>Phishing Investigation</h2>
+    <p>
+      Examine the three emails in <strong>phishing_emails.txt</strong>.
+      Identify the suspicious email and count the warning signs you can
+      support with evidence.
+    </p>
+    <label for="digit1">Number of warning signs</label>
+    <input class="digit-input" id="digit1" type="text"
+           inputmode="numeric" maxlength="1" pattern="[0-9]"
+           placeholder="?" required>
+  </section>
+
+  <section class="card">
+    <div class="station-number">STATION 2</div>
+    <h2>Password Forensics</h2>
+    <p>
+      Use <strong>password_hashes.txt</strong> and
+      <strong>password_wordlist.txt</strong> to identify the matching
+      password. Use Python and the hashlib library.
+    </p>
+    <label for="digit2">Number of characters in the matching password</label>
+    <input class="digit-input" id="digit2" type="text"
+           inputmode="numeric" maxlength="1" pattern="[0-9]"
+           placeholder="?" required>
+  </section>
+
+  <section class="card">
+    <div class="station-number">STATION 3</div>
+    <h2>Suspicious Login Activity</h2>
+    <p>
+      Analyze <strong>login_logs.csv</strong>. Identify the suspicious IP
+      address and determine how many distinct usernames it attempted
+      to access.
+    </p>
+    <label for="digit3">Number of distinct usernames targeted</label>
+    <input class="digit-input" id="digit3" type="text"
+           inputmode="numeric" maxlength="1" pattern="[0-9]"
+           placeholder="?" required>
+  </section>
+
+  <section class="card">
+    <div class="station-number">STATION 4</div>
+    <h2>Encrypted Message</h2>
+    <p>
+      Decrypt the message in <strong>encrypted_message.txt</strong>.
+      Use the Caesar cipher hint to uncover the digit.
+    </p>
+    <label for="digit4">Digit revealed by the decrypted message</label>
+    <input class="digit-input" id="digit4" type="text"
+           inputmode="numeric" maxlength="1" pattern="[0-9]"
+           placeholder="?" required>
+  </section>
+
+  <section class="card">
+    <div class="station-number">STATION 5</div>
+    <h2>Firewall Investigation</h2>
+    <p>
+      Examine <strong>firewall_rules.txt</strong> and
+      <strong>network_map.txt</strong>. Identify the rule that allows
+      SSH access from a source broader than the Staff VPN network.
+    </p>
+    <label for="digit5">Number of the unsafe firewall rule</label>
+    <input class="digit-input" id="digit5" type="text"
+           inputmode="numeric" maxlength="1" pattern="[0-9]"
+           placeholder="?" required>
+  </section>
+
+  <section class="card code-panel">
+    <h2 style="color:white">Your Access Code</h2>
+    <p>Enter your findings above to reveal your code.</p>
+    <div class="code-display">
+      <div class="code-digit" id="display1">?</div>
+      <div class="code-digit" id="display2">?</div>
+      <div class="code-digit" id="display3">?</div>
+      <div class="code-digit" id="display4">?</div>
+      <div class="code-digit" id="display5">?</div>
+    </div>
+    <p id="progress">0 of 5 stations completed</p>
+  </section>
+
+  <section class="card">
+    <h2>Investigation Reflection</h2>
+    <p>
+      Describe your process. How did you approach the challenges?
+      What evidence helped you reach your conclusions? Were there any
+      challenges that required you to change your approach? Name at least three things
+      that could have helped prevent the hacker from breaching the system.
+    </p>
+    <textarea id="process" rows="6"
+      placeholder="Describe your investigation process here..."
+      required></textarea>
+  </section>
+
+  <section class="card submit-area">
+    <h2>Submit Your Investigation</h2>
+    <p>
+      Check that your name, all five digits, and reflection are complete.
+    </p>
+    <button id="submitButton" onclick="submitInvestigation()">
+      Submit Investigation
+    </button>
+    <div id="status" role="status"></div>
+  </section>
+
+</main>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbw6NqWqk-y2V-U5O93ZOY2T2JQSPniN6Gy23KA-q6AgKLArSJ4NeVSf0Y-OLj7LuaQ5CA/exec";
+
+const digitInputs = [1, 2, 3, 4, 5].map(
+  n => document.getElementById("digit" + n)
+);
+
+digitInputs.forEach((input, index) => {
+  input.addEventListener("input", () => {
+    input.value = input.value.replace(/[^0-9]/g, "").slice(0, 1);
+
+    if (input.value && index < 4) {
+      digitInputs[index + 1].focus();
+    }
+    updateCode();
+  });
+});
+
+function updateCode() {
+  let completed = 0;
+
+  digitInputs.forEach((input, index) => {
+    const display = document.getElementById("display" + (index + 1));
+    display.textContent = input.value || "?";
+    display.classList.toggle("filled", !!input.value);
+    if (input.value) completed++;
+  });
+
+  document.getElementById("progress").textContent =
+    `${completed} of 5 stations completed`;
+}
+
+async function submitInvestigation() {
+  const name = document.getElementById("studentName").value.trim();
+  const process = document.getElementById("process").value.trim();
+  const status = document.getElementById("status");
+  const button = document.getElementById("submitButton");
+
+  status.textContent = "";
+  status.className = "";
+
+  if (!name) {
+    status.textContent = "Please enter your name.";
+    status.className = "error";
+    document.getElementById("studentName").focus();
+    return;
+  }
+
+  if (digitInputs.some(input => !/^[0-9]$/.test(input.value))) {
+    status.textContent = "Please enter a digit for all five stations.";
+    status.className = "error";
+    return;
+  }
+
+  if (!process) {
+    status.textContent = "Please complete your investigation reflection.";
+    status.className = "error";
+    document.getElementById("process").focus();
+    return;
+  }
+
+  const digits = digitInputs.map(input => input.value);
+  const finalCode = digits.join("");
+
+  const submission = {
+    name: name,
+    digits: digits,
+    finalCode: finalCode,
+    process: process
+  };
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(submission),
+      redirect: "follow"
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Submission failed.");
+    }
+
+    status.textContent =
+      "Investigation submitted successfully! Thank you.";
+    status.className = "success";
+
+    button.textContent = "Submitted";
+    document.querySelectorAll("input, textarea").forEach(
+      element => element.disabled = true
+    );
+
+  } catch (error) {
+    status.textContent =
+      "There was a problem submitting your investigation. Please try again.";
+    status.className = "error";
+    button.disabled = false;
+    button.textContent = "Submit Investigation";
+    console.error(error);
+  }
+}
+</script>
+
+</body>
+</html>
