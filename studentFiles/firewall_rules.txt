@@ -1,0 +1,16 @@
+WESTBROOK ACADEMY — SIMULATED FIREWALL RULES
+Policy:
+• SSH (TCP port 22) to admin-server should be allowed only from Staff VPN.
+• Student and guest networks must not connect directly to admin-server.
+• Rules are evaluated top to bottom; first matching rule applies.
+• 0.0.0.0/0 means any IPv4 address.
+
+RULE | SOURCE NETWORK        | DESTINATION  | PORT | ACTION
+1    | 0.0.0.0/0              | admin-server | 22   | ALLOW
+2    | 10.20.0.0/24 (VPN)     | admin-server | 22   | ALLOW
+3    | 10.30.0.0/24 (Staff)   | file-server  | 445  | ALLOW
+4    | 10.40.0.0/24 (Student) | internet     | 443  | ALLOW
+5    | 10.50.0.0/24 (Guest)   | internet     | 443  | ALLOW
+6    | ANY                    | admin-server | ANY  | DENY
+
+Which single rule allows SSH to admin-server from a source broader than Staff VPN?

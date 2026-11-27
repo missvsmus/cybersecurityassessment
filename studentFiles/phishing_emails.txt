@@ -1,0 +1,26 @@
+WESTBROOK ACADEMY — EMAIL EVIDENCE
+One of these messages is the phishing message involved in the incident.
+
+EMAIL A
+From: library@westbrookacademy.edu
+Subject: Library hours for Friday
+The library will close at 3:30 p.m. this Friday for staff training.
+Updated hours are also posted on the school website.
+Thanks, Library Team
+
+EMAIL B
+From: IT Support <it-support@westbrook-academy-security.com>
+Subject: URGENT: Your account will be disabled today
+Your mailbox has exceeded its storage limit. Your account will be disabled in
+30 minutes unless you verify your identity immediately.
+Open this link to keep your account active:
+https://westbrook-academy-security.com/verify/
+Reply with your current school password if the page does not load.
+IT Support
+
+EMAIL C
+From: athletics@westbrookacademy.edu
+Subject: Practice schedule update
+The senior team will practise in the gym on Thursday. Please check the team
+calendar for the updated schedule.
+Coach

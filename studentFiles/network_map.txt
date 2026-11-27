@@ -1,0 +1,22 @@
+WESTBROOK ACADEMY — SIMULATED NETWORK MAP
+
+                         INTERNET
+                            |
+                      [Firewall / Router]
+                            |
+                        [Core Switch]
+              ______________|________________
+             |              |                |
+        Staff VLAN      Student VLAN      Guest Wi-Fi
+        10.30.0.0/24    10.40.0.0/24     10.50.0.0/24
+             |              |                |
+        Staff laptops   Student laptops   Visitor devices
+             |
+         Staff VPN 10.20.0.0/24
+             |
+       [Server Network]
+        - admin-server (SSH management)
+        - file-server (shared documents)
+        - SIS (student information system)
+
+All systems and addresses are fictional.
