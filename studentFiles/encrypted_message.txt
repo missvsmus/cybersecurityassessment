@@ -1,2 +1,2 @@
 Ciphertext (Encryption used Caesar cipher):
-DFFHVV FRGH GLJLW: 6
+DFFHVV FRGH GLJLW: VLA
