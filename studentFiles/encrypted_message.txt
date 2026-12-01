@@ -1,4 +1,2 @@
-Ciphertext (Caesar cipher):
+Ciphertext (Encryption used Caesar cipher):
 DFFHVV FRGH GLJLW: 6
-
-Hint: encrypted by shifting letters forward 3 places. Decrypt by shifting letters backward 3 places. Keep spaces, punctuation, and digits unchanged.
