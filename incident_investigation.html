@@ -284,13 +284,9 @@ async function checkFindings() {
 
     result.classList.remove("hidden");
 
-    if (data.correct) {
-      resultTitle.textContent = "Investigation successful!";
-      resultMessage.textContent = data.message;
+    if (data.complete) {
       resultCode.textContent = "1";
     } else {
-      resultTitle.textContent = "Investigation incomplete";
-      resultMessage.textContent = data.message;
       resultCode.textContent = "0";
     }
 
