@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Westbrook Academy | Email Investigation</title>
+
+<style>
+:root {
+  --navy: #172b4d;
+  --blue: #2864a5;
+  --light-blue: #edf4fb;
+  --background: #f3f6fa;
+  --border: #dce3ec;
+  --text: #253247;
+  --muted: #718096;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 24px 30px;
+}
+
+.header-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.school-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  opacity: 0.75;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  margin: 8px 0 0;
+  color: #d7e3f1;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1050px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.instructions {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--blue);
+  border-radius: 8px;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+}
+
+.instructions h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.instructions p {
+  margin: 0;
+  line-height: 1.6;
+  color: #526176;
+  font-size: 14px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.toolbar h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.search {
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 14px;
+  width: 250px;
+  max-width: 100%;
+}
+
+.email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.email {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.email[open] {
+  border-color: #9bb8d8;
+  box-shadow: 0 3px 12px rgba(30, 60, 90, 0.07);
+}
+
+.email summary {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.email summary::-webkit-details-marker {
+  display: none;
+}
+
+.email summary:hover {
+  background: #f8fafd;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--light-blue);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.email-info {
+  min-width: 0;
+}
+
+.sender {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.subject {
+  font-size: 14px;
+  color: #526176;
+  overflow-wrap: anywhere;
+}
+
+.email-meta {
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.expand-hint {
+  margin-top: 5px;
+  color: var(--blue);
+  font-size: 11px;
+}
+
+.email[open] .expand-hint {
+  display: none;
+}
+
+.email-body {
+  border-top: 1px solid var(--border);
+  padding: 22px 26px 25px 80px;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.email-details {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+  line-height: 1.8;
+}
+
+.email-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.email-message a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.signature {
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 25px 15px 35px;
+}
+
+.no-results {
+  display: none;
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 22px 18px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  main {
+    margin-top: 20px;
+    padding: 0 12px;
+  }
+
+  .email summary {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .email-meta {
+    display: none;
+  }
+
+  .email-body {
+    padding: 18px;
+  }
+
+  .search {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="school-label">WESTBROOK ACADEMY</div>
+    <h1>Email Investigation</h1>
+    <p>Cybersecurity Incident Response | Activity 1</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="instructions">
+    <h2>Investigation Brief</h2>
+    <p>
+      The school's IT department has flagged a collection of emails
+      received by staff and students. One of these messages is believed
+      to be connected to the security incident.
+      Review all eight messages and identify the suspicious email.
+      Look carefully at the sender, subject, wording, and any links
+      included in the message.
+      <strong>Do not click any links or reply to these emails.</strong>
+    </p>
+  </section>
+
+  <div class="toolbar">
+    <h2>Inbox <span style="color:#718096;font-weight:normal;">(8 messages)</span></h2>
+    <input
+      class="search"
+      type="search"
+      id="search"
+      placeholder="Search emails..."
+      oninput="filterEmails()"
+    >
+  </div>
+
+  <section class="email-list" id="emailList">
+
+    <!-- EMAIL A -->
+    <details class="email">
+      <summary>
+        <div class="avatar">L</div>
+        <div class="email-info">
+          <div class="sender">Library Team</div>
+          <div class="subject">Library hours for Friday</div>
+          <div class="expand-hint">Click to open email</div>
+        </div>
+        <div class="email-meta">Mon, 9:14 AM</div>
+      </summary>
+      <div class="email-body">
+        <div class="email-details">
+          From: library@westbrookacademy.edu<br>
+          To: All Students<br>
+          Subject: Library hours for Friday
+        </div>
+        <div class="email-message">The library will close at 3:30 p.m. this Friday for staff training.
+
+Updated hours are also posted on the school website.
+
+<div class="signature">Thanks,<br>Library Team</div></div>
+      </div>
+    </details>
+
+    <!-- EMAIL B -->
+    <details class="email">
+      <summary>
+        <div class="avatar">IT</div>
+        <div class="email-info">
+          <div class="sender">IT Support</div>
+          <div class="subject">URGENT: Your account will be disabled today</div>
+          <div class="expand-hint">Click to open email</div>
+        </div>
+        <div class="email-meta">Mon, 9:22 AM</div>
+      </summary>
+      <div class="email-body">
+        <div class="email-details">
+          From: it-support@westbrook-academy-security.com<br>
+          To: All Staff and Students<br>
+          Subject: URGENT: Your account will be disabled today
+        </div>
+        <div class="email-message">Your mailbox has exceeded its storage limit. Your account will be disabled in 30 minutes unless you verify your identity immediately.
+
+Open this link to keep your account active:
+
+https://westbrook-academy-security.com/verify/
+
+Reply with your current school password if the page does not load.
+
+<div class="signature">IT Support</div></div>
+      </div>
+    </details>
+
+    <!-- EMAIL C -->
+    <details class="email">
+      <summary>
+        <div class="avatar">A</div>
+        <div class="email-info">
+          <div class="sender">Athletics Department</div>
+          <div class="subject">Practice schedule update</div>
+          <div class="expand-hint">Click to open email</div>
+        </div>
+        <div class="email-meta">Mon, 10:05 AM</div>
+      </summary>
+      <div class="email-body">
+        <div class="email-details">
+          From: athletics@westbrookacademy.edu<br>
+          To: Senior Team<br>
+          Subject: Practice schedule update
+        </div>
+        <div class="email-message">The senior team will practise in the gym on Thursday. Please check the team calendar for the updated schedule.
+
+<div class="signature">Coach</div></div>
+      </div>
+    </details>
+
+    <!-- EMAIL D -->
+    <details class="email">
+      <summary>
+        <div class="avatar">M</div>
+        <div class="email-info">
+          <div class="sender">Morgan Lee</div>
+          <div class="subject">Reminder: Science project presentations</div>
+          <div class="expand-hint">Click to open email</div>
+        </div>
+        <div class="email-meta">Mon, 10:38 AM</div>
+      </summary>
+      <div class="email-body">
+        <div class="email-details">
+          From: m.lee@westbrookacademy.edu<br>
+          To: Grade 10 Science<br>
+          Subject: Reminder: Science project presentations
+        </div>
+        <div class="email-message">Just a reminder that science project presentations will take place next Wednesday.
+
+Please bring your presentation materials and make sure your group has agreed on who will speak for each section.
+
+Let me know if you have any questions before then.
+
+<div class="signature">Morgan Lee<br>Science Department</div></div>
+      </div>
+    </details>
+
+    <!-- EMAIL E -->
+    <details class="email">
+      <summary>
+        <div class="avatar">F</div>
+        <div class="email-info">
+          <div class="sender">Finance Office</div>
+          <div class="subject">School trip payment deadline</div>
+          <div class="expand-hint">Click to open email</div>
+        </div>
+        <div class="email-meta">Mon, 11:16 AM</div>
+      </summary>
+      <div class="email-body">
+        <div class="email-details">
+          From: finance@westbrookacademy.edu<br>
+          To: Grade 11 Students<br>
+          Subject: School trip payment deadline
+        </div>
+        <div class="email-message">A reminder that the final payment for the Grade 11 outdoor education trip is due this Friday.
+
+If you have already submitted your payment, no further action is needed.
+
+Students with questions about payment arrangements can contact the Finance Office directly.
+
+<div class="signature">Finance Office<br>Westbrook Academy</div></div>
+      </div>
+    </details>
+
+    <!-- EMAIL F -->
+    <details class="email">
+      <summary>
+        <div class="avatar">J</div>
+        <div class="email-info">
+          <div class="sender">Jordan Patel</div>
+          <div class="subject">Updated staff meeting agenda</div>
+          <div class="expand-hint">Click to open email</div>
+        </div>
+        <div class="email-meta">Mon, 12:03 PM</div>
+      </summary>
+      <div class="email-body">
+        <div class="email-details">
+          From: j.patel@westbrookacademy.edu<br>
+          To: Teaching Staff<br>
+          Subject: Updated staff meeting agenda
+        </div>
+        <div class="email-message">Hello everyone,
+
+The agenda for Thursday's staff meeting has been updated to include a short discussion about the new student attendance process.
+
+Please take a look at the shared staff calendar before the meeting.
+
+Thanks for your time.
+
+<div class="signature">Jordan Patel<br>Assistant Principal</div></div>
+      </div>
+    </details>
+
+    <!-- EMAIL G -->
+    <details class="email">
+      <summary>
+        <div class="avatar">C</div>
+        <div class="email-info">
+          <div class="sender">Cafeteria Services</div>
+          <div class="subject">Menu changes for next week</div>
+          <div class="expand-hint">Click to open email</div>
+        </div>
+        <div class="email-meta">Mon, 1:27 PM</div>
+      </summary>
+      <div class="email-body">
+        <div class="email-details">
+          From: cafeteria@westbrookacademy.edu<br>
+          To: All Students and Staff<br>
+          Subject: Menu changes for next week
+        </div>
+        <div class="email-message">There will be a few changes to the cafeteria menu next week.
+
+The Tuesday hot lunch option will be replaced with pasta, and Thursday's menu will include a vegetarian option.
+
+The updated menu will be posted outside the cafeteria.
+
+<div class="signature">Cafeteria Services</div></div>
+      </div>
+    </details>
+
+    <!-- EMAIL H -->
+    <details class="email">
+      <summary>
+        <div class="avatar">S</div>
+        <div class="email-info">
+          <div class="sender">Student Activities</div>
+          <div class="subject">Volunteer sign-up: Spring Community Day</div>
+          <div class="expand-hint">Click to open email</div>
+        </div>
+        <div class="email-meta">Mon, 2:10 PM</div>
+      </summary>
+      <div class="email-body">
+        <div class="email-details">
+          From: activities@westbrookacademy.edu<br>
+          To: All Students<br>
+          Subject: Volunteer sign-up: Spring Community Day
+        </div>
+        <div class="email-message">Westbrook Academy is looking for student volunteers to help with Spring Community Day.
+
+Volunteer roles include setting up activity stations, helping visitors find their way around campus, and assisting with clean-up.
+
+If you are interested, please speak with the Student Activities office by the end of the week.
+
+<div class="signature">Student Activities Team</div></div>
+      </div>
+    </details>
+
+  </section>
+
+  <div class="no-results" id="noResults">
+    No emails match your search.
+  </div>
+
+</main>
+
+<footer>
+  Westbrook Academy | Internal Email Archive | Cybersecurity Investigation
+</footer>
+
+<script>
+function filterEmails() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const emails = document.querySelectorAll(".email");
+  let visible = 0;
+
+  emails.forEach(email => {
+    const matches = email.textContent.toLowerCase().includes(query);
+    email.style.display = matches ? "" : "none";
+
+    if (matches) visible++;
+  });
+
+  document.getElementById("noResults").style.display =
+    visible === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
