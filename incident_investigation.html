@@ -152,21 +152,6 @@ button:hover { background: var(--navy); }
     <a class="download" href="login-logs.csv" download>
       Download login-logs.csv
     </a>
-    <h3>Your investigation</h3>
-    <ol>
-      <li>Read the CSV file using Python's <code>csv</code> module.</li>
-      <li>Track the IP addresses used by each username.</li>
-      <li>Count how frequently each account uses each IP address.</li>
-      <li>Look for an account with successful logins from an IP address
-      that is not part of its usual pattern.</li>
-      <li>Consider whether shared school-network addresses could explain
-      some of the IP addresses appearing across multiple accounts.</li>
-    </ol>
-    <div class="note">
-      <strong>Important:</strong> The attacker already has the correct
-      password. You should not expect a large number of failed attempts
-      from the suspicious IP address.
-    </div>
     <p>
       Keep track of the suspicious IP address as well as the username.
       You will need both for Part 2.
@@ -183,15 +168,6 @@ button:hover { background: var(--navy); }
     <a class="download" href="file-access-logs.csv" download>
       Download file-access-logs.csv
     </a>
-    <h3>Your investigation</h3>
-    <ol>
-      <li>Read the file-access records using Python.</li>
-      <li>Filter the records using the compromised username and
-      suspicious IP address you identified in Part 1.</li>
-      <li>Separate records marked <code>VIEW</code> from records
-      marked <code>DOWNLOAD</code>.</li>
-      <li>Count the number of unique filenames downloaded.</li>
-    </ol>
     <div class="note">
       <strong>Remember:</strong> Viewing a file is not the same as
       downloading it. If the same file was downloaded more than once,
