@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operation Lockdown | Incident Investigation</title>
+
+  <style>
+    :root {
+      --navy: #14243a;
+      --blue: #176b87;
+      --cyan: #37b8c8;
+      --light: #f2f7fa;
+      --border: #d8e2e9;
+      --text: #263746;
+      --muted: #637586;
+      --green: #24764e;
+      --red: #a53c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--light);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 28px 20px;
+      border-bottom: 5px solid var(--cyan);
+    }
+
+    .header-inner,
+    main {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: #8ee3ec;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin: 5px 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      color: #d5e5ef;
+    }
+
+    main {
+      padding: 24px 16px 50px;
+    }
+
+    .intro,
+    .station,
+    .final-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 7px rgba(20, 36, 58, 0.05);
+    }
+
+    .intro {
+      border-left: 5px solid var(--cyan);
+    }
+
+    h2 {
+      color: var(--navy);
+      margin-top: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+
+    .station-number {
+      color: var(--blue);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .evidence {
+      background: #f5f8fa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 15px 0;
+    }
+
+    .evidence-title {
+      font-weight: bold;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .email {
+      background: white;
+      border: 1px solid #cbd8e0;
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 0.95rem;
+    }
+
+    .email p {
+      margin: 5px 0;
+    }
+
+    .email .warning {
+      color: var(--red);
+      font-weight: bold;
+    }
+
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: white;
+    }
+
+    .log-table th,
+    .log-table td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+    }
+
+    .log-table th {
+      background: #eaf1f5;
+    }
+
+    .failed {
+      color: var(--red);
+      font-weight: bold;
+    }
+
+    .success {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .question {
+      font-weight: bold;
+      margin: 18px 0 10px;
+    }
+
+    .choice {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .choice:hover {
+      background: #f0f8fa;
+    }
+
+    .choice input {
+      margin-right: 9px;
+    }
+
+    button {
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    button:hover {
+      background: var(--navy);
+    }
+
+    button:disabled {
+      background: #8a9ba7;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+
+    .feedback.correct {
+      color: var(--green);
+    }
+
+    .feedback.incorrect {
+      color: var(--red);
+    }
+
+    .letter-reveal {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #e8f7f7;
+      border: 1px solid #a8dfe1;
+      text-align: center;
+    }
+
+    .letter {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--blue);
+      line-height: 1.2;
+    }
+
+    .letter-board {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .letter-tile {
+      width: 65px;
+      height: 70px;
+      border: 2px dashed #aabac5;
+      border-radius: 9px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--blue);
+      background: #f7fafb;
+    }
+
+    .letter-tile.found {
+      border: 2px solid var(--cyan);
+      background: #e8f7f7;
+    }
+
+    .final-panel {
+      text-align: center;
+      border-top: 5px solid var(--cyan);
+    }
+
+    .final-digit {
+      font-size: 3rem;
+      font-weight: bold;
+      color: var(--green);
+      margin: 5px 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .intro,
+      .station,
+      .final-panel {
+        padding: 16px;
+      }
+
+      .log-table {
+        font-size: 0.78rem;
+      }
+
+      .log-table th,
+      .log-table td {
+        padding: 6px 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="eyebrow">Operation Lockdown</div>
+      <h1>Incident Investigation</h1>
+      <p>Westbrook Academy | Cybersecurity Response Team</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Security Incident Report</h2>
+
+      <p>
+        Westbrook Academy has discovered that someone accessed a staff
+        account and viewed confidential student information without
+        permission.
+      </p>
+
+      <p>
+        You have been assigned to investigate the incident. Your job is
+        to examine the evidence, identify what went wrong, and determine
+        how the school could prevent something similar from happening again.
+      </p>
+
+      <p>
+        There are three parts to your investigation. Each correct answer
+        will reveal one letter. Put the letters together, in order, to
+        uncover your final digit.
+      </p>
+    </section>
+
+    <section class="station" id="station1">
+      <div class="station-number">Investigation 01</div>
+      <h2>The Suspicious Email</h2>
+
+      <p>
+        The staff member reported receiving an email shortly before
+        their account was accessed. Examine the message below.
+      </p>
+
+      <div class="evidence">
+        <div class="evidence-title">Evidence A: Email received by staff member</div>
+
+        <div class="email">
+          <p><strong>From:</strong> IT Support &lt;support@westbrook-academy-security.com&gt;</p>
+          <p><strong>To:</strong> staff@westbrookacademy.edu</p>
+          <p><strong>Subject:</strong> URGENT: Account Access Will Be Suspended</p>
+          <hr>
+          <p>Hello,</p>
+          <p>
+            Our system has detected an issue with your staff account.
+            Your account will be disabled within 30 minutes unless you
+            verify your login details.
+          </p>
+          <p>
+            Please click the link below and enter your current username
+            and password to restore access:
+          </p>
+          <p class="warning">http://westbrookacademy-login.com/verify</p>
+          <p>Thank you,<br>IT Support Team</p>
+        </div>
+      </div>
+
+      <p class="question">
+        What is the most likely way this email could have compromised
+        the staff member's account?
+      </p>
+
+      <label class="choice">
+        <input type="radio" name="q1" value="a">
+        The email contains an attachment that automatically installs malware.
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="q1" value="b">
+        The email tricks the staff member into entering their login
+        credentials on a fake website.
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="q1" value="c">
+        The email overloads the school's email server with too many messages.
+      </label>
+
+      <button onclick="checkAnswer(1)">Submit Answer</button>
+
+      <div class="feedback" id="feedback1" aria-live="polite"></div>
+
+      <div class="letter-reveal" id="reveal1">
+        <span class="small-note">Your first letter is:</span>
+        <span class="letter">O</span>
+        <strong>Record this letter before moving on.</strong>
+      </div>
+    </section>
+
+    <section class="station" id="station2">
+      <div class="station-number">Investigation 02</div>
+      <h2>The Compromised Password</h2>
+
+      <p>
+        The IT team has discovered that the staff member's password
+        was used to access the account. Further investigation reveals
+        the following information.
+      </p>
+
+      <div class="evidence">
+        <div class="evidence-title">Evidence B: Account security report</div>
+
+        <ul>
+          <li>The staff member used the password <strong>School2024</strong>.</li>
+          <li>The same password was also used on a personal website.</li>
+          <li>The personal website recently experienced a data breach.</li>
+          <li>The staff account did not have multi-factor authentication enabled.</li>
+        </ul>
+      </div>
+
+      <p class="question">
+        Which combination of security improvements would best protect
+        the staff account from this type of incident?
+      </p>
+
+      <label class="choice">
+        <input type="radio" name="q2" value="a">
+        Change the password occasionally, but continue using it on
+        multiple websites.
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="q2" value="b">
+        Use a unique, strong password and enable multi-factor authentication.
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="q2" value="c">
+        Make the password shorter so it is easier to remember and type correctly.
+      </label>
+
+      <button onclick="checkAnswer(2)">Submit Answer</button>
+
+      <div class="feedback" id="feedback2" aria-live="polite"></div>
+
+      <div class="letter-reveal" id="reveal2">
+        <span class="small-note">Your second letter is:</span>
+        <span class="letter">N</span>
+        <strong>Record this letter before moving on.</strong>
+      </div>
+    </section>
+
+    <section class="station" id="station3">
+      <div class="station-number">Investigation 03</div>
+      <h2>The Suspicious Login</h2>
+
+      <p>
+        The network security team reviewed the login records for the
+        staff account. The following events were recorded.
+      </p>
+
+      <div class="evidence">
+        <div class="evidence-title">Evidence C: Login activity report</div>
+
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Source IP</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>08:14</td>
+              <td>198.51.100.24</td>
+              <td class="success">Successful</td>
+            </tr>
+            <tr>
+              <td>08:22</td>
+              <td>203.0.113.77</td>
+              <td class="failed">Failed</td>
+            </tr>
+            <tr>
+              <td>08:23</td>
+              <td>203.0.113.77</td>
+              <td class="failed">Failed</td>
+            </tr>
+            <tr>
+              <td>08:24</td>
+              <td>203.0.113.77</td>
+              <td class="failed">Failed</td>
+            </tr>
+            <tr>
+              <td>08:25</td>
+              <td>203.0.113.77</td>
+              <td class="failed">Failed</td>
+            </tr>
+            <tr>
+              <td>08:26</td>
+              <td>203.0.113.77</td>
+              <td class="success">Successful</td>
+            </tr>
+            <tr>
+              <td>08:29</td>
+              <td>203.0.113.77</td>
+              <td class="success">File access</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="small-note">
+          Note: The IP addresses in this simulated report are reserved
+          example addresses, not real attacker locations.
+        </p>
+      </div>
+
+      <p class="question">
+        Which pattern is the strongest indication of a possible
+        unauthorized login?
+      </p>
+
+      <label class="choice">
+        <input type="radio" name="q3" value="a">
+        A successful login followed by normal activity from a familiar IP address.
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="q3" value="b">
+        Several failed login attempts from an unfamiliar IP address,
+        followed by a successful login and file access.
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="q3" value="c">
+        A staff member accessing their account during normal school hours.
+      </label>
+
+      <button onclick="checkAnswer(3)">Submit Answer</button>
+
+      <div class="feedback" id="feedback3" aria-live="polite"></div>
+
+      <div class="letter-reveal" id="reveal3">
+        <span class="small-note">Your third letter is:</span>
+        <span class="letter">E</span>
+        <strong>Record this letter before moving on.</strong>
+      </div>
+    </section>
+
+    <section class="final-panel">
+      <h2>Your Investigation Letters</h2>
+      <p>Collect all three letters to reveal the final number.</p>
+
+      <div class="letter-board">
+        <div class="letter-tile" id="tile1">?</div>
+        <div class="letter-tile" id="tile2">?</div>
+        <div class="letter-tile" id="tile3">?</div>
+      </div>
+
+      <div id="finalResult" class="hidden">
+        <p>Unscramble the meaning of your three letters.</p>
+        <h3>What number do they spell?</h3>
+        <div class="final-digit">1</div>
+        <p>
+          Enter this digit as the answer for your final investigation
+          on the main Operation Lockdown page.
+        </p>
+      </div>
+
+      <p id="progressMessage" class="small-note">
+        Complete all three investigations to unlock the final number.
+      </p>
+    </section>
+
+    <section class="intro">
+      <h2>Final Reflection</h2>
+      <p>
+        Before returning to the main page, think about the incident
+        as a whole:
+      </p>
+      <ul>
+        <li>How did the attacker most likely gain access to the account?</li>
+        <li>What role did the password and authentication weaknesses play?</li>
+        <li>What evidence helped the network security team identify the suspicious activity?</li>
+        <li>What is one change Westbrook Academy should make to reduce the chance of this happening again?</li>
+      </ul>
+      <p class="small-note">
+        Be prepared to explain your reasoning in the response box for
+        this investigation on the main page.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const answers = {
+      1: {
+        correct: "b",
+        letter: "O",
+        explanation:
+          "Correct! This is a phishing attempt. The fake website is designed to collect the staff member's username and password."
+      },
+      2: {
+        correct: "b",
+        letter: "N",
+        explanation:
+          "Correct! Reusing a password means a breach on one website can expose other accounts. A unique password and multi-factor authentication provide additional protection."
+      },
+      3: {
+        correct: "b",
+        letter: "E",
+        explanation:
+          "Correct! Repeated failed attempts followed by a successful login from the same unfamiliar IP address are suspicious, especially when confidential files are accessed immediately afterward."
+      }
+    };
+
+    const completed = new Set();
+
+    function checkAnswer(questionNumber) {
+      if (completed.has(questionNumber)) {
+        return;
+      }
+
+      const selected = document.querySelector(
+        `input[name="q${questionNumber}"]:checked`
+      );
+
+      const feedback = document.getElementById(
+        `feedback${questionNumber}`
+      );
+
+      if (!selected) {
+        feedback.textContent = "Please select an answer first.";
+        feedback.className = "feedback incorrect";
+        return;
+      }
+
+      const answer = answers[questionNumber];
+
+      if (selected.value === answer.correct) {
+        completed.add(questionNumber);
+
+        feedback.textContent = answer.explanation;
+        feedback.className = "feedback correct";
+
+        document.getElementById(
+          `reveal${questionNumber}`
+        ).style.display = "block";
+
+        const tile = document.getElementById(
+          `tile${questionNumber}`
+        );
+
+        tile.textContent = answer.letter;
+        tile.classList.add("found");
+
+        document
+          .querySelectorAll(`input[name="q${questionNumber}"]`)
+          .forEach(input => input.disabled = true);
+
+        document.querySelector(
+          `#station${questionNumber} button`
+        ).disabled = true;
+
+        updateProgress();
+      } else {
+        feedback.textContent =
+          "Not quite. Review the evidence and try again.";
+
+        feedback.className = "feedback incorrect";
+      }
+    }
+
+    function updateProgress() {
+      const count = completed.size;
+      const message = document.getElementById("progressMessage");
+
+      if (count === 3) {
+        message.textContent =
+          "All three investigations are complete!";
+        document.getElementById("finalResult").classList.remove("hidden");
+      } else {
+        message.textContent =
+          `${count} of 3 investigations complete. Keep going!`;
+      }
+    }
+  </script>
+</body>
+</html>
