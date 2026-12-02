@@ -103,6 +103,11 @@ button:hover { background: var(--navy); }
 @media(max-width:600px) {
   .panel { padding: 16px; }
 }
+  
+.hidden {
+  display: none;
+}
+
 </style>
 </head>
 
@@ -175,46 +180,44 @@ button:hover { background: var(--navy); }
     </div>
   </section>
 
-  <section class="panel">
-    <div class="step">Part 3</div>
-    <h2>Submit Your Findings</h2>
+
+<section class="card">
+  <h2>Part 3: Submit your findings</h2>
+
+  <p>
+    Enter the suspicious IP address and the number of unique files
+    downloaded by the compromised account.
+  </p>
+
+  <label for="suspiciousIP">Suspicious IP address</label>
+  <input
+    type="text"
+    id="suspiciousIP"
+    placeholder="e.g. 203.0.113.77"
+  >
+
+  <label for="downloads">Number of unique files downloaded</label>
+  <input
+    type="number"
+    id="downloads"
+    min="0"
+    step="1"
+    placeholder="Enter a number"
+  >
+
+  <button id="submitFindings" onclick="checkFindings()">
+    Submit my findings
+  </button>
+
+  <div id="result" class="note hidden" aria-live="polite">
+    <h3 id="resultTitle"></h3>
+    <p id="resultMessage"></p>
     <p>
-      Once you have completed your investigation, record your findings
-      on the main Operation Lockdown page.
+      **Your final access code digit:**
+      <strong id="resultCode"></strong>
     </p>
-    <label for="account">1. Which account was compromised?</label>
-    <input id="account" placeholder="Enter the username">
-
-    <label for="downloads">2. How many unique files were downloaded?</label>
-    <input id="downloads" type="number" min="0" placeholder="Enter the number">
-
-    <label for="explanation">3. Explain your investigation</label>
-    <textarea id="explanation" placeholder="Explain how you identified the suspicious account and IP address. Describe how you used the file-access records to count the downloaded files."></textarea>
-
-    <p class="small">
-      Copy these findings into the final investigation response on
-      the main page. Your teacher may ask you to demonstrate your
-      Python program and explain your reasoning.
-    </p>
-    <button onclick="copyFindings()">Copy My Findings</button>
-    <p id="copyMessage" class="small" aria-live="polite"></p>
-  </section>
-
-  <section class="panel">
-    <h2>Final Reflection</h2>
-    <p>
-      Consider the entire incident. The attacker obtained the password
-      through a fake login page, then used it to access the school's
-      systems.
-    </p>
-    <ul>
-      <li>Why might multi-factor authentication have prevented the attacker
-      from accessing the account?</li>
-      <li>How could the school identify unusual login patterns earlier?</li>
-      <li>What measures could help protect confidential files even if an
-      account is compromised?</li>
-    </ul>
-  </section>
+  </div>
+</section>
 
   <p class="small">
     All accounts, people, files, and IP addresses in this exercise
@@ -223,41 +226,93 @@ button:hover { background: var(--navy); }
 </main>
 
 <script>
-function copyFindings() {
-  const account = document.getElementById("account").value.trim();
-  const downloads = document.getElementById("downloads").value.trim();
-  const explanation = document.getElementById("explanation").value.trim();
 
-  if (!account || downloads === "" || !explanation) {
-    document.getElementById("copyMessage").textContent =
-      "Please complete all three fields first.";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyb52YvewsgWf5cLuDJiUxScwyZW_E94x4z08ppVuSQLl7cLLo-WCVqs1SxX_VFgoO53Q/exec";
+
+async function checkFindings() {
+  const suspiciousIP = document
+    .getElementById("suspiciousIP")
+    .value.trim();
+
+  const downloads = document
+    .getElementById("downloads")
+    .value.trim();
+
+  const result = document.getElementById("result");
+  const resultTitle = document.getElementById("resultTitle");
+  const resultMessage = document.getElementById("resultMessage");
+  const resultCode = document.getElementById("resultCode");
+  const submitButton = document.getElementById("submitFindings");
+
+  // Basic input validation
+  if (!suspiciousIP || !downloads) {
+    alert("Please enter both answers before submitting.");
     return;
   }
 
-  const result =
-    "Compromised account: " + account +
-    "\nUnique files downloaded: " + downloads +
-    "\nInvestigation explanation: " + explanation;
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(result).then(() => {
-      document.getElementById("copyMessage").textContent =
-        "Findings copied. Paste them into the main page.";
-    }).catch(() => fallbackCopy(result));
-  } else {
-    fallbackCopy(result);
+  if (!Number.isInteger(Number(downloads)) || Number(downloads) < 0) {
+    alert("Please enter a valid number of downloaded files.");
+    return;
   }
-}
 
-function fallbackCopy(text) {
-  const area = document.createElement("textarea");
-  area.value = text;
-  document.body.appendChild(area);
-  area.select();
-  document.execCommand("copy");
-  area.remove();
-  document.getElementById("copyMessage").textContent =
-    "Findings copied. Paste them into the main page.";
+  submitButton.disabled = true;
+  submitButton.textContent = "Checking answers...";
+
+  result.classList.add("hidden");
+
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "validateFindings",
+        suspiciousIP: suspiciousIP,
+        downloads: downloads
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("The server returned an error.");
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error(data.message || "Unable to validate answers.");
+    }
+
+    result.classList.remove("hidden");
+
+    if (data.correct) {
+      resultTitle.textContent = "Investigation successful!";
+      resultMessage.textContent = data.message;
+      resultCode.textContent = "1";
+    } else {
+      resultTitle.textContent = "Investigation incomplete";
+      resultMessage.textContent = data.message;
+      resultCode.textContent = "0";
+    }
+
+    result.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } catch (error) {
+    alert(
+      "There was a problem contacting the answer-checking service. " +
+      "Please check your connection and try again."
+    );
+
+    console.error(error);
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit my findings";
+  }
 }
 </script>
 </body>
