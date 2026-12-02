@@ -151,12 +151,8 @@ button:hover { background: var(--navy); }
     <div class="step">Part 1</div>
     <h2>Identify the Compromised Account</h2>
     <p>
-      Download the login records. Each row represents an attempt to
-      access a staff account.
+      Use the provided Google colab to process the login-logs.csv file to try and find the suspicious IP address.
     </p>
-    <a class="download" href="login-logs.csv" download>
-      Download login-logs.csv
-    </a>
     <p>
       Keep track of the suspicious IP address as well as the username.
       You will need both for Part 2.
@@ -168,11 +164,9 @@ button:hover { background: var(--navy); }
     <h2>Investigate the Stolen Files</h2>
     <p>
       The IT department also collected a record of files accessed by
-      staff accounts. Download the second dataset.
+      staff accounts. Use the provided Google colab to process the file-access-logs.csv
+      and determine how many unique files were downloaded by the hacker.
     </p>
-    <a class="download" href="file-access-logs.csv" download>
-      Download file-access-logs.csv
-    </a>
     <div class="note">
       <strong>Remember:</strong> Viewing a file is not the same as
       downloading it. If the same file was downloaded more than once,
